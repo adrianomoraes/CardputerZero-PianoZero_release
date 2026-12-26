@@ -1,6 +1,6 @@
 # CardputerZero Piano Zero — User Manual
 
-Complete operating guide for **Piano Zero (`v0.4.0`)** on the **M5Stack CardputerZero**.
+Complete operating guide for **Piano Zero (`v0.5.0`)** on the **M5Stack CardputerZero**.
 
 > **Note on SoundFont Banks:** The Piano Zero `.deb` package (`~730 KB`) installs the application, icon, and demo MIDI pieces only — **`.sf2` instrument banks are not bundled in the `.deb`**. On first launch (or anytime via **`BNK → Download Online Banks`**), you can download any of the 5 curated acoustic & electric piano banks directly over Wi-Fi onto your microSD card, or copy your own `.sf2` files via `scp`.
 
@@ -58,8 +58,8 @@ The Alesis V61's 4 illuminated buttons operate as **latching toggles** (LED ON =
 | Knob | CC | Play Mode (`NAV` OFF) | `NAV` Mode (`NAV` ON) |
 |---|---|---|---|
 | **`K1`** | `CC 20` | Piano Gain (`10% – 150%`) | Switch UI Tab (`PLY..MON`) |
-| **`K2`** | `CC 21` | Touch Curve (`0.40 – 2.50`) | Select Row |
-| **`K3`** | `CC 22` | Hall Reverb Send (`0 – 127`) | Adjust Selected Parameter |
+| **`K2`** | `CC 21` | Touch Curve (`0.40 – 2.50`) | Select Row (scales to exact rows on every tab) |
+| **`K3`** | `CC 22` | Hall Reverb Send (`0 – 127`) | Adjust Selected Parameter (relative + end-stop glide for sliders; hysteresis zones `≤44` OFF / `≥84` ON for toggles) |
 | **`K4`** | `CC 23` | **Overall Master Volume (`0% – 100%`)** | Select Preset / MIDI Piece |
 
 *(Standard MIDI `CC 7` also controls Master Piano Gain.)*
@@ -83,7 +83,7 @@ The Alesis V61's 4 illuminated buttons operate as **latching toggles** (LED ON =
 - **Last-Bank Recall**: Piano Zero automatically remembers the most recently loaded bank and reloads it (along with its per-bank preset & mechanics profile) the next time you open the app.
 - Lists all `.sf2` banks found in `/usr/share/APPLaunch/share/piano-banks/` and `~/.config/cardputerzero-pianozero/banks/` (excluding `mech.sf2`).
 - Press **`Enter`** on any bank to hot-load it asynchronously (takes ~2–4 s via DFD).
-- **Per-Bank Profiles**: Touch curve, gain, mechanics levels, and preset choice are automatically saved per bank in `~/.config/cardputerzero-pianozero/profile_<bank>.cfg`.
+- **Per-Bank Profiles & Gig-Ready Auto-Save**: Touch curve, gain, mechanics levels (`res_burst`, boosts, randomness), and preset choice are saved per bank in `~/.config/cardputerzero-pianozero/profile_<bank>.cfg`, while reverb, tone, volume, HW system volume, transpose, repeat, octave, and audio settings are saved in `config.cfg`. All changes auto-save atomically ~1.5 s after editing (with a brief **`Settings Saved`** footer toast).
 - **DFD Attack RAM**: Adjusts how much of each sample's attack transient is preloaded in RAM (`0.37 s / 0.56 s / 0.74 s`). Default `0.56 s` (`24k` frames) uses only `~39 MB` RAM for the 695 MB full Salamander bank.
 
 ### `TCH` — Touch Curve & Piano Mechanics

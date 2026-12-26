@@ -2,6 +2,23 @@
 
 All notable changes to **CardputerZero Piano Zero** are documented in this file.
 
+## [0.5.0] - 2026-12-26
+
+### Added
+- **Complete Settings Persistence & Debounced Auto-Save (Issue #1)**:
+  - Automatically saves all global and per-bank settings atomically (`.tmp` + `rename()`) ~1.5 s after any change, with a brief **`Settings Saved`** footer toast — so settings tuned at home survive power-offs and are gig-ready on startup.
+  - Persists `res_burst` in per-bank `profile_<bank>.cfg`, plus `transpose`, `midi_repeat`, `hw_system_vol` (restored on boot instead of resetting to 70%), `kbd_octave`, and `last_midi_file` in `config.cfg`.
+- **Knob-Ready Controls Across All Tabs (`NAV` Mode)**:
+  - **Continuous parameters** (`TCH`, `FX`, `MID` Seek/Transpose, `AUD` Master/HW Vol): Relative K3 control (zero abrupt value jumps when switching rows) with **end-stop continuation glide** when the physical knob hits `0` or `127`, stopping automatically at parameter min/max or when pulling back.
+  - **ON/OFF & 2-state toggles** (`Mechanics FX`, `Hall Reverb`, `Bus Limiter`, `Repeat Loop`, `Btn Behavior`, `Sample Rate`): Wide hysteresis zones (`<= 44` OFF, `>= 84` ON, 40-step deadband) prevent rapid flipping on K3 sweeps; `Z` (Left) sets OFF, `C` (Right) sets ON, and `ENTER` toggles. `UI NAV Mode` is protected from accidental K3 sweep.
+  - **Discrete selectors & debounced audio restart**: Clean zone mapping across exact option counts (`Preset`, `DFD Attack RAM`, `MIDI Piece`, `MIDI Learn Target`, `Audio Output`, `Period Size`, `Periods`, `Polyphony`), with a 350 ms debounced audio restart so sweeping `AUD` settings never stalls or clicks.
+  - **Dynamic K2 row scaling & thread-safe NAV queue**: K2 now maps cleanly across the exact row count of every tab (including row 8 on `TCH`/`MID`/`AUD` and `BNK` Download Catalog), and MIDI NAV events are queued safely to the LVGL UI thread.
+
+## [0.4.1] - 2026-12-06
+
+### Fixed
+- **Non-blocking coalesced SF2 bank switching**: Releases old bank RAM before allocating the new bank, coalesces rapid switches, and shows live loading status.
+
 ## [0.4.0] - 2026-11-25
 
 ### Added

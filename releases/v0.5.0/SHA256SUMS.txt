@@ -1,0 +1,1 @@
+9f4986027cf22948ec6f620ded0116fe6c923d292afe9ac488edbc87b7c9dc16  piano-zero_0.5.0-m5stack1_arm64.deb

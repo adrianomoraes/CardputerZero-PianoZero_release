@@ -8,7 +8,7 @@
 
 *Created by **Adriano Dias Moraes***
 
-[![Latest Release](https://img.shields.io/badge/Release-v0.4.0-00E5B0?style=for-the-badge)](releases/v0.4.0/piano-zero_0.4.0-m5stack1_arm64.deb)
+[![Latest Release](https://img.shields.io/badge/Release-v0.5.0-00E5B0?style=for-the-badge)](releases/v0.5.0/piano-zero_0.5.0-m5stack1_arm64.deb)
 [![Platform](https://img.shields.io/badge/Platform-M5Stack%20CardputerZero%20(ARM64)-2563EB?style=for-the-badge)](#installation)
 [![Manual](https://img.shields.io/badge/User%20Manual-MANUAL.md-00D4FF?style=for-the-badge)](MANUAL.md)
 [![Changelog](https://img.shields.io/badge/Changelog-CHANGELOG.md-FFB020?style=for-the-badge)](CHANGELOG.md)
@@ -32,6 +32,7 @@ Using a custom C++17 **Direct-From-Disk (DFD) SoundFont 2 (`.sf2`) streaming eng
 
 | Version | Release Date | Package (ARM64 Debian) | Checksum | Notes |
 |---|---|---|---|---|
+| **`v0.5.0`** | 2026-12-26 | [`piano-zero_0.5.0-m5stack1_arm64.deb`](releases/v0.5.0/piano-zero_0.5.0-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.5.0/SHA256SUMS.txt) | **Gig-Ready Settings Auto-Save** (all reverb, touch, mechanics, volume, HW volume, transpose, repeat, octave & audio settings auto-saved atomically) + **Knob-Ready Controls** (relative end-stop continuation glide, hysteresis ON/OFF zones, dynamic K2 row scaling, debounced audio restart) + non-blocking coalesced SF2 bank switching — see [CHANGELOG.md](CHANGELOG.md) |
 | **`v0.4.0`** | 2026-11-25 | [`piano-zero_0.4.0-m5stack1_arm64.deb`](releases/v0.4.0/piano-zero_0.4.0-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.4.0/SHA256SUMS.txt) | **Headless Mode (`--headless`)** for **DAW Zero** hosting (`48 kHz` PipeWire `INST BUS`, MIDI hotplug guard) & **7 live exported controls** (`Sound Bank`, `Touch Curve`, `Reverb FX`, `Reverb Send`, `Tone Tilt`, `Pedal/Mech`, `Pedal Level`) via `DAWZERO_CTRL_SOCK` — see [CHANGELOG.md](CHANGELOG.md) |
 | **`v0.3.0`** | 2026-11-23 | [`piano-zero_0.3.0-m5stack1_arm64.deb`](releases/v0.3.0/piano-zero_0.3.0-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.3.0/SHA256SUMS.txt) | **Universal Configurable MIDI Learn** (`L` key & `MID` tab, Latch/Push button modes, 15 targets), **smooth reverb fade-out** to zero (no abrupt tail cut-off), and **persistent last-loaded bank recall** — see [CHANGELOG.md](CHANGELOG.md) |
 | **`v0.2.0`** | 2026-11-22 | [`piano-zero_0.2.0-m5stack1_arm64.deb`](releases/v0.2.0/piano-zero_0.2.0-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.2.0/SHA256SUMS.txt) | **In-App Sound Bank Downloader & First-Run Auto-Prompt** (5 curated acoustic & electric piano banks), SF2 loop-offset & per-voice lowpass filter fixes (clean Rhodes loops & Steinway tails), 70% startup HW volume — see [CHANGELOG.md](CHANGELOG.md) |
@@ -46,13 +47,13 @@ No compiler or build tools required. Install the prebuilt ARM64 `.deb` package d
 ### Option 1: Install Directly on CardputerZero
 Download the `.deb` package to your CardputerZero and run:
 ```bash
-sudo apt install -y ./piano-zero_0.4.0-m5stack1_arm64.deb
+sudo apt install -y ./piano-zero_0.5.0-m5stack1_arm64.deb
 ```
 
 ### Option 2: Install Remotely Over SSH (from macOS / Linux / Windows)
 ```bash
-scp releases/v0.4.0/piano-zero_0.4.0-m5stack1_arm64.deb <user>@<cardputer-ip>:/tmp/
-ssh <user>@<cardputer-ip> "sudo apt install -y /tmp/piano-zero_0.4.0-m5stack1_arm64.deb"
+scp releases/v0.5.0/piano-zero_0.5.0-m5stack1_arm64.deb <user>@<cardputer-ip>:/tmp/
+ssh <user>@<cardputer-ip> "sudo apt install -y /tmp/piano-zero_0.5.0-m5stack1_arm64.deb"
 ```
 
 After installation, **Piano Zero** appears automatically in the CardputerZero **`APPLaunch`** launcher with its neon icon.
@@ -78,7 +79,7 @@ The `.deb` package does **not** include `.sf2` instrument banks so the installer
 
 ### Verify Package Integrity (Optional)
 ```bash
-cd releases/v0.4.0
+cd releases/v0.5.0
 sha256sum -c SHA256SUMS.txt
 ```
 
